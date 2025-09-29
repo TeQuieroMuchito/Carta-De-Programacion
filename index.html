@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para mi gordita linda</title>
+    <link
+      rel="icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/250px-Heart_coraz%C3%B3n.svg.png"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header-container">
+      <h1>&#10084; Para mi GORDITA PRECIOSA DE OJITOS PRECIOSOS!! &#10084;</h1>
+    </header>
+
+    <div class="container">
+      <div class="card" id="card">
+        <div class="inner">
+          <div class="front"></div>
+          <div class="back">
+            <h2>💻❤️ Para ti ❤️💻</h2>
+            <p>
+              En el código de mi vida, tu nombre siempre compila, eres la
+              variable constante que mi corazón declara en pila.<br /><br />
+              En el if de la existencia, tú siempre eres la condición, cuando
+              todo da error, tu sonrisa es mi función.<br /><br />
+              No hay bug que me detenga, ni bucle que me consuma, porque en mi
+              algoritmo de amor tu mirada es la única suma.<br /><br />
+              Tus labios son el output que mis sueños han pedido, tu abrazo, el
+              framework perfecto donde mi mundo está definido.<br /><br />
+              Si la vida es una base de datos, tú eres mi clave primaria, y
+              aunque haya mil registros, tu amor es mi única query diaria.<br /><br />
+              Y si un día el sistema falla y el tiempo intente borrarnos, haré
+              un backup en mi alma para nunca olvidarnos.<br /><br />
+              Porque más allá de lenguajes, de redes y programación, eres tú, mi
+              infinito proyecto, la versión final de mi corazón. ❤️
+            </p>
+            <p>- Adri &#10084;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio
+      id="music"
+      src="https://www.youtube.com/watch?v=2Vv-BfVoq4g"
+      autoplayloop
+    ></audio>
+
+    <script>
+      const card = document.getElementById("card");
+      const music = document.getElementById("music");
+
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+
+      window.addEventListener(
+        "click",
+        () => {
+          music.play();
+        },
+        { once: true }
+      );
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      setInterval(createHeart, 500);
+    </script>
+  </body>
+</html>

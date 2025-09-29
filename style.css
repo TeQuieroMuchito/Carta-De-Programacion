@@ -1,0 +1,100 @@
+body {
+  background-color: #29052c;
+  top: 0;
+  margin: 0;
+}
+
+.header-container {
+  text-align: center;
+  background-color: #5a0961;
+  padding: 1px;
+}
+
+.header-container h1 {
+  color: white;
+  font-size: 25px;
+}
+
+/* ---- estilos de la carta ---- */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30vh;
+  padding-top: 80px;
+}
+
+.card {
+  width: 320px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+}
+
+.card.open .inner {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.front {
+  background: #fff url("https://cdn-icons-png.flaticon.com/512/833/833472.png")
+    center no-repeat;
+  background-size: 100px;
+}
+
+.back {
+  background: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.back h2 {
+  color: #e91e63;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.back p {
+  /* respeta saltos de línea */
+  line-height: 1.6; /* espacio entre renglones */
+  margin-bottom: 15px; /* espacio entre párrafos */
+  font-size: 16px;
+  text-align: center; /* opcional: centra el texto */
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 24px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
